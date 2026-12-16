@@ -238,6 +238,9 @@ function Vehicle:Despawn()
 	local entity_system = Game.GetDynamicEntitySystem()
 	entity_system:DeleteEntity(self.entity_id)
 	self.entity_id = nil
+	if self.engine_obj.fly_tank_system ~= nil then
+		self.engine_obj.fly_tank_system:SetVehicle(0)
+	end
 	return true
 
 end
