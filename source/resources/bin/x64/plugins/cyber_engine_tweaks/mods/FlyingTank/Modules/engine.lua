@@ -50,7 +50,7 @@ function Engine:Init(entity)
     end
     self.entity = entity
     entity:TurnEngineOn(true)
-    self.fly_tank_system = FlyTankSystem.new()
+    self.fly_tank_system = DAVPhysicsBody.new()
     local entity_id_hash = entity:GetEntityID().hash
     self.fly_tank_system:SetVehicle(entity_id_hash)
 

@@ -13,7 +13,7 @@ local Debug = require('Debug/debug.lua')
 
 FlyingTank = {
 	description = "Flying Tank - Enhanced Militech Basilisk",
-	version = "1.3.0",
+	version = "1.4.0",
     -- system
     is_ready = false,
     time_resolution = 0.01,
@@ -174,7 +174,7 @@ end)
 registerForEvent('onInit', function()
 
     if not FlyingTank:CheckDependencies() then
-        print('[FlyTank][Error] Drive an Aerial Vehicle Mod failed to load due to missing dependencies.')
+        print('[FlyTank][Error] Flying Tank Mod failed to load due to missing dependencies.')
         return
     end
 
@@ -220,6 +220,17 @@ function FlyingTank:CheckDependencies()
     local code_version_str = Codeware.Version()
     local code_version_major, code_version_minor = code_version_str:match("1.(%d+)%.*(%d*)")
     FlyingTank.codeware_version_num = tonumber(code_version_major .. "." .. code_version_minor)
+
+    -- DAVPhysicsBody is provided by the Drive an Aerial Vehicle DLL.
+    if DAVPhysicsBody == nil then
+        print("[FlyTank][Error] Flying Tank Mod requires Drive an Aerial Vehicle Mod.")
+        return false
+    end
+    -- FlyTankSystem only exists if the old FlyingTank.dll is still installed.
+    if FlyTankSystem ~= nil then
+        print("[FlyTank][Error] Old FlyingTank.dll detected. Delete red4ext/plugins/FlyingTank.")
+        return false
+    end
 
     if FlyingTank.cet_version_num < FlyingTank.cet_required_version then
         print("[FlyTank][Error] Flying Tank Mod requires Cyber Engine Tweaks version 1." .. FlyingTank.cet_required_version .. " or higher.")
